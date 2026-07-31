@@ -1,5 +1,5 @@
-import { useRef } from "react";
-import { motion, useMotionTemplate, useMotionValue, useSpring } from "framer-motion";
+import { useRef, useState } from "react";
+import { motion, useMotionTemplate, useMotionValue, useSpring, AnimatePresence } from "framer-motion";
 import { Github, ExternalLink } from "lucide-react";
 import { projects } from "../constants";
 const ROTATION_RANGE = 32.5;
@@ -72,6 +72,57 @@ const ProjectCard = ({ project, index }) => {
   >{!project.image && <div className="w-full h-full flex items-center justify-center text-white/5 text-9xl font-bold select-none">{project.title[0]}</div>}</div></motion.div>;
 };
 export default function Projects() {
-  return <section id="projects" className="py-20"><div className="max-w-7xl mx-auto px-6"><h2 className="text-4xl md:text-5xl font-bold mb-16 text-center">
-          Featured <span className="text-lavender">Projects</span></h2><div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">{projects.map((project, index) => <ProjectCard key={project.title} project={project} index={index} />)}</div></div></section>;
+  const [activeTab, setActiveTab] = useState("All");
+
+  const filteredProjects = projects.filter((project) => {
+    if (activeTab === "All") return true;
+    const isApp = project.tags.includes("React Native");
+    if (activeTab === "App Development") return isApp;
+    if (activeTab === "Web Development") return !isApp;
+    return true;
+  });
+
+  return (
+    <section id="projects" className="py-20">
+      <div className="max-w-7xl mx-auto px-6">
+        <h2 className="text-4xl md:text-5xl font-bold mb-10 text-center">
+          Featured <span className="text-lavender">Projects</span>
+        </h2>
+        
+        {/* Tabs */}
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {["All", "Web Development", "App Development"].map((tab) => (
+            <button
+              key={tab}
+              onClick={() => setActiveTab(tab)}
+              className={`px-6 py-2 rounded-full font-medium transition-all ${
+                activeTab === tab
+                  ? "bg-lavender text-navy shadow-lg shadow-lavender/20"
+                  : "bg-navy/50 text-gray-400 hover:text-white border border-white/5 hover:border-lavender/30"
+              }`}
+            >
+              {tab}
+            </button>
+          ))}
+        </div>
+
+        <motion.div layout className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <AnimatePresence mode="popLayout">
+            {filteredProjects.map((project, index) => (
+              <motion.div
+                key={project.title}
+                layout
+                initial={{ opacity: 0, scale: 0.9 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.9 }}
+                transition={{ duration: 0.3 }}
+              >
+                <ProjectCard project={project} index={index} />
+              </motion.div>
+            ))}
+          </AnimatePresence>
+        </motion.div>
+      </div>
+    </section>
+  );
 }

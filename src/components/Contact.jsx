@@ -1,6 +1,6 @@
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import { personalInfo } from "../constants";
-import { Send, Phone, MapPin, Mail } from "lucide-react";
+import { Send, Phone, MapPin, Mail, CheckCircle } from "lucide-react";
 import { useState } from "react";
 import emailjs from '@emailjs/browser';
 
@@ -17,10 +17,10 @@ export default function Contact() {
     e.preventDefault();
     setStatus('sending');
     
-    // Service ID, Template ID, and Public Key provided by user
-    const serviceId = 'service_wwx3qaa';
-    const templateId = 'template_nqiwpno';
-    const publicKey = 'W71guSZ3JFT-d8jzQ';
+    // Service ID, Template ID, and Public Key from .env
+    const serviceId = import.meta.env.VITE_EMAILJS_SERVICE_ID;
+    const templateId = import.meta.env.VITE_EMAILJS_TEMPLATE_ID;
+    const publicKey = import.meta.env.VITE_EMAILJS_PUBLIC_KEY;
     
     emailjs.send(
       serviceId, 
@@ -46,7 +46,22 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-20">
+    <section id="contact" className="py-20 relative">
+      <AnimatePresence>
+        {status === 'success' && (
+          <motion.div
+            initial={{ opacity: 0, y: 50 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: 50 }}
+            className="fixed bottom-10 right-10 z-50 bg-[#8b5cf6] text-white px-6 py-4 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold border border-white/10"
+          >
+            <div className="bg-white/20 p-1 rounded-full">
+               <CheckCircle size={20} className="text-white" />
+            </div>
+            Message successfully sent!
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16">
         
         {/* Contact Info */}
@@ -162,8 +177,7 @@ export default function Contact() {
                 >
                   {status === 'sending' ? 'Sending...' : <>Send Message <Send size={18} /></>}
                 </button>
-                {status === "success" && <p className="text-green-400 text-center text-sm">Message sent successfully!</p>}
-                {status === "error" && <p className="text-red-400 text-center text-sm">Waiting for EmailJS setup...</p>}
+                {status === "error" && <p className="text-red-400 text-center text-sm">Failed to send. Please check your Web3Forms Access Key.</p>}
             </form>
         </motion.div>
       </div>

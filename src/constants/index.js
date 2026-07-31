@@ -36,7 +36,7 @@ export const projects = [
     tags: ["React", "Chakra UI", "Full-Stack", "Industrial IoT"]
   },
   {
-    title: "Campus Management System (Full-Stack)",
+    title: "Complaints Management System (Full-Stack)",
     description: "End-to-end management platform featuring a React Native mobile app for students/staff and a robust Node.js/Express API. Includes role-based access, automated complaint tracking, and academic programme management.",
     image: "/project-cms.png",
     github: "https://github.com/2009Dhinesh/FrontEnd-CMS",
@@ -47,6 +47,7 @@ export const projects = [
     description: "Full-stack personal finance suite with React Native mobile app and Node.js backend. Features family collaboration, expense tracking, and background processing.",
     image: "/project-money.png",
     github: "https://github.com/2009Dhinesh/Money-Tracker-App",
+    demo: "https://sites.google.com/view/money-tracking-app/home",
     tags: ["React Native", "Node.js", "MongoDB", "Redis"]
   },
   {
@@ -54,7 +55,15 @@ export const projects = [
     description: "Modern e-commerce platform for tribal handicrafts. Includes secure Razorpay integration, admin dashboard, and Cloudinary media management.",
     image: "/project-tribal.png",
     github: "https://github.com/2009Dhinesh/Tribal-Product-frontend",
+    demo: "https://tribal-product-frontend.onrender.com/",
     tags: ["React", "Node.js", "Razorpay", "E-Commerce"]
+  },
+  {
+    title: "Store Budget App",
+    description: "A comprehensive budget tracking mobile app designed for stores. Manage expenses, track sales, and analyze financial data with modern UI.",
+    image: "/project-store-budget.png",
+    demo: "https://sites.google.com/view/store-budget-app/home",
+    tags: ["React Native", "Expo", "Budgeting"]
   },
   {
     title: "PacMen",
