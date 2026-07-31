@@ -1,13 +1,21 @@
 import { motion, useInView } from "framer-motion";
-import { ArrowRight, Download } from "lucide-react";
-import { useEffect, useRef } from "react";
+import { ArrowRight, Download, Volume2, VolumeX } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 import { personalInfo } from "../constants";
 import Orb from "./Orb";
 import RotatingText from "./RotatingText/RotatingText";
 
 export default function Hero() {
   const videoRef = useRef(null);
+  const [isMuted, setIsMuted] = useState(true);
   const isInView = useInView(videoRef, { margin: "-100px" });
+
+  const toggleMute = () => {
+    if (videoRef.current) {
+      videoRef.current.muted = !videoRef.current.muted;
+      setIsMuted(videoRef.current.muted);
+    }
+  };
 
   useEffect(() => {
     if (isInView && videoRef.current) {
@@ -64,16 +72,27 @@ export default function Hero() {
       initial={{ opacity: 0, scale: 0.8 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 1, ease: "easeOut", delay: 0.2 }}
-      className="relative z-10 rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-indigo-500/20 w-full max-w-[700px] xl:max-w-[800px] aspect-video bg-navy"
+      className="relative z-10 rounded-2xl overflow-hidden border border-white/10 shadow-2xl shadow-indigo-500/20 w-full max-w-[700px] xl:max-w-[800px] aspect-video bg-navy group"
     >
       <video
         ref={videoRef}
         src="/face_not_to_original_image.mp4"
         className="w-full h-full object-cover"
         controls
-        muted
+        muted={isMuted}
+        autoPlay
         playsInline
       />
+      {isMuted && (
+        <div className="absolute inset-0 flex items-center justify-center bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none">
+          <button 
+            onClick={toggleMute}
+            className="pointer-events-auto px-6 py-3 bg-lavender/90 hover:bg-lavender text-navy rounded-full font-bold flex items-center gap-2 transform hover:scale-105 transition-all shadow-xl"
+          >
+            <VolumeX size={20} /> Click to Unmute
+          </button>
+        </div>
+      )}
     </motion.div>
   </div></div></section>;
 }
