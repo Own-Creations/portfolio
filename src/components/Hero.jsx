@@ -50,8 +50,8 @@ export default function Hero() {
     className="flex items-center gap-2 px-8 py-3 bg-lavender text-navy font-semibold rounded-full hover:bg-white transition-all transform hover:scale-105"
   >
               View Works <ArrowRight size={20} /></a><a
-    href="/resume.jpg"
-    download="Parth_Resume.jpg"
+    href="/resume.pdf"
+    download="Dhishwaran_P_Fresher_CV.pdf"
     className="flex items-center gap-2 px-8 py-3 border border-white/20 rounded-full hover:bg-white/5 transition-all"
   >
               Download CV <Download size={20} /></a></div><div className="mt-16 flex items-center gap-6"><div className="flex -space-x-4">{[1, 2, 3].map((i) => <div key={i} className="w-10 h-10 rounded-full bg-slate-800 border-2 border-navy flex items-center justify-center text-xs">
